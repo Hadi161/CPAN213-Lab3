@@ -1,45 +1,36 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native'; // import necessary navigation components
+import { createNativeStackNavigator } from '@react-navigation/native-stack'; // import stack navigator
+import { ContactProvider } from './src/utils/ContactContext'; // import contact context provider
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// this part imports the screen components
+import ContactListScreen from './src/screens/ContactList/ContactListScreen'; 
+import ContactDetailsScreen from './src/screens/ContactDetails/ContactDetailsScreen';
+import AddContactScreen from './src/screens/AddContact/AddContactScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+const Stack = createNativeStackNavigator();
+export default function App() { // main App component
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <ContactProvider> 
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen 
+            name="Contacts" 
+            component={ContactListScreen} 
+            options={{ title: 'My Contacts' }} 
+          />
+          <Stack.Screen 
+            name="ContactDetails" 
+            component={ContactDetailsScreen} 
+            options={{ title: 'Contact Details' }} 
+          />
+          <Stack.Screen 
+            name="AddContact" 
+            component={AddContactScreen} 
+            options={{ title: 'Add / Edit Contact' }} 
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ContactProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
